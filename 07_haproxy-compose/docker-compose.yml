@@ -1,0 +1,17 @@
+services:
+  web1:
+    image: jmalloc/echo-server
+  web2:
+    image: jmalloc/echo-server
+  web3:
+    image: jmalloc/echo-server
+  haproxy:
+    image: haproxytech/haproxy-alpine:2.7
+    volumes:
+      - "./config:/usr/local/etc/haproxy:ro"
+    ports:
+      - "80:80"
+    depends_on:
+      - web1
+      - web2
+      - web3
